@@ -78,7 +78,7 @@ const SoilPage = () => {
     return (
         <div className="flex flex-col gap-8 max-w-6xl mx-auto w-full pb-10">
             <div className="text-center md:text-left">
-                <h1 className="text-3xl font-black text-text-main dark:text-white leading-tight tracking-[-0.033em]">
+                <h1 className="text-3xl font-display font-semibold text-text-main dark:text-white tabular-nums leading-tight tracking-[-0.033em]">
                     Soil Monitor
                 </h1>
                 <p className="text-text-light dark:text-text-secondary-dark mt-2">
@@ -86,14 +86,14 @@ const SoilPage = () => {
                 </p>
             </div>
 
-            <section className="p-8 rounded-3xl bg-white dark:bg-surface-dark border border-[#f0f4f0] dark:border-[#2a3c2e] shadow-xl">
+            <section className="p-8 rounded-lg bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark">
                 <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
                     <h2 className="text-xl font-bold text-text-main dark:text-white tracking-tight">Sensor readings</h2>
                     <button
                         type="button"
                         onClick={() => setIsLiveSync((on) => !on)}
                         aria-pressed={isLiveSync}
-                        className="flex items-center gap-2 px-4 py-2 rounded-xl border text-xs font-black uppercase tracking-widest focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        className="flex items-center gap-2 px-4 py-2 rounded border text-xs font-black uppercase tracking-widest focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
                         {isLiveSync ? 'Live sync on' : 'Live sync paused'}
                     </button>
@@ -104,7 +104,7 @@ const SoilPage = () => {
                 )}
 
                 {noData && !error && (
-                    <p className="mb-6 rounded-xl bg-[#f8faf8] dark:bg-white/5 px-4 py-3 text-sm text-text-light">
+                    <p className="mb-6 rounded bg-background-light dark:bg-white/5 border border-border-light px-4 py-3 text-sm text-text-light">
                         No sensor readings yet. Readings appear here once the sensor starts sending data.
                     </p>
                 )}
@@ -117,7 +117,7 @@ const SoilPage = () => {
                     {READINGS.map((item) => {
                         const value = reading?.[item.key];
                         return (
-                            <div key={item.key} className="p-6 rounded-2xl bg-[#f8faf8] dark:bg-white/5">
+                            <div key={item.key} className="p-6 rounded bg-background-light dark:bg-white/5 border border-border-light">
                                 <div className="flex items-center justify-between mb-4">
                                     <span className={`size-10 rounded-xl ${item.bg} flex items-center justify-center font-bold ${item.color}`}>
                                         {item.icon.length > 1 ? <span className="material-symbols-outlined">{item.icon}</span> : item.icon}
@@ -125,7 +125,7 @@ const SoilPage = () => {
                                     <span className="text-[10px] font-black text-text-light uppercase tracking-tighter opacity-50">{item.unit}</span>
                                 </div>
                                 <h3 className="text-sm font-bold text-text-light mb-1">{item.label}</h3>
-                                <p className="text-3xl font-black text-text-main dark:text-white">
+                                <p className="text-3xl font-display font-semibold text-text-main dark:text-white tabular-nums">
                                     {value === undefined || value === null ? '—' : value}
                                 </p>
                             </div>
@@ -136,7 +136,7 @@ const SoilPage = () => {
                 {loading && <p className="mt-6 text-sm text-text-light" role="status">Analyzing latest reading…</p>}
 
                 {analysis && !loading && (
-                    <pre className="mt-6 overflow-x-auto rounded-xl bg-[#f8faf8] dark:bg-white/5 p-4 text-xs text-text-main dark:text-white">
+                    <pre className="mt-6 overflow-x-auto rounded bg-background-light dark:bg-white/5 border border-border-light p-4 text-xs text-text-main dark:text-white">
                         {JSON.stringify(analysis, null, 2)}
                     </pre>
                 )}

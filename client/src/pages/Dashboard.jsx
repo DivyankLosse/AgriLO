@@ -11,12 +11,7 @@ const Dashboard = () => {
     const navigate = useNavigate();
     const [weather, setWeather] = useState(null);
 
-    // Mock Market Data (Can be replaced with API if available)
-    const marketData = {
-        value: '₹ 2,100',
-        crop: 'Wheat',
-        trend: '+2.5%'
-    };
+    const marketData = null;
 
     useEffect(() => {
         // Simple Open-Meteo fetch for location (defaulting to New Delhi for demo if geoloc fails)
@@ -75,8 +70,8 @@ const Dashboard = () => {
         },
         {
             title: t('market'),
-            value: marketData.value,
-            subText: `${marketData.crop} ${marketData.trend}`,
+            value: marketData ? marketData.value : 'Not connected',
+            subText: marketData ? `${marketData.crop} ${marketData.trend}` : 'No market feed yet',
             icon: 'trending_up',
             color: 'text-green-600',
             bg: 'bg-green-600/10',

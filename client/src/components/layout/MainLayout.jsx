@@ -5,9 +5,7 @@ import { useAuth } from '../../hooks/useAuth';
 
 const Sidebar = ({ isOpen, onClose }) => {
     const location = useLocation();
-    const { t } = useLanguage(); // Use translation
-    const { user } = useAuth(); // Import useAuth to access user data if needed for role-based menu
-
+        
     const menuItems = [
         { name: 'Home', path: '/dashboard', icon: 'home' },
         { name: 'Analysis', path: '/detect', icon: 'potted_plant' },

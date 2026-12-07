@@ -14,7 +14,7 @@ export const AuthProvider = ({ children }) => {
                 try {
                     const response = await api.get('/auth/me');
                     setUser(response.data);
-                } catch (error) {
+                } catch {
                     localStorage.removeItem('access_token');
                     setUser(null);
                 }

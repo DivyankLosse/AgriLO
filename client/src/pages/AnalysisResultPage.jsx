@@ -1,9 +1,7 @@
 import React from 'react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
-import { useLanguage } from '../context/LanguageContext';
 
 const AnalysisResultPage = () => {
-    const { t } = useLanguage();
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -91,7 +89,7 @@ const AnalysisResultPage = () => {
         return { crop: 'Unknown', disease: label };
     };
 
-    const { crop, disease: cleanDiseaseName } = parsePrediction(result.disease);
+    const { disease: cleanDiseaseName } = parsePrediction(result.disease);
 
     // Fetch Similar Cases
     const [similarCases, setSimilarCases] = React.useState([]);

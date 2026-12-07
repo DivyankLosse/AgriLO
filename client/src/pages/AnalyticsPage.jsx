@@ -1,10 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import api from '../services/api';
-import { useLanguage } from '../context/LanguageContext';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Cell } from 'recharts';
 
 const AnalyticsPage = () => {
-    const { t } = useLanguage();
     const [data, setData] = useState({
         soil_trends: [],
         soil_status: "Excellent",
@@ -39,7 +37,7 @@ const AnalyticsPage = () => {
     const formatTime = (isoString) => {
         try {
             return new Date(isoString).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        } catch (e) {
+        } catch {
             return isoString;
         }
     };
@@ -47,7 +45,7 @@ const AnalyticsPage = () => {
     const formatDate = (dateStr) => {
         try {
             return new Date(dateStr).toLocaleDateString();
-        } catch (e) {
+        } catch {
             return dateStr;
         }
     };

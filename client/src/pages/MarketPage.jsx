@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 
 const MarketPage = () => {
-    const { t, language } = useLanguage();
+    const { language } = useLanguage();
     const [query, setQuery] = useState('');
 
     const handleSearch = (e) => {

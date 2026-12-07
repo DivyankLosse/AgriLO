@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 
 const SoilGauge = ({ score }) => {
     // Score 0-100

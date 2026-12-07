@@ -6,18 +6,19 @@ const SupportPage = () => {
     const [loading, setLoading] = useState(false);
     const [success, setSuccess] = useState(false);
     const [activeFaq, setActiveFaq] = useState(null);
+    const [submitError, setSubmitError] = useState('');
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setLoading(true);
+        setSubmitError('');
         try {
             await api.post('/support/ticket', formData);
             setSuccess(true);
             setFormData({ subject: '', message: '' });
         } catch (err) {
             console.error(err);
-            // Simulate success for demo if API fails
-            setTimeout(() => setSuccess(true), 1000);
+            setSubmitError('Your message was not sent. Check your connection and try again.');
         } finally {
             setLoading(false);
         }
@@ -26,7 +27,7 @@ const SupportPage = () => {
     const faqs = [
         {
             q: "How accurate is the disease detection?",
-            a: "Our AI model is trained on over 50,000 plant images and has an accuracy rate of 95% for supported crops under good lighting conditions."
+            a: "The model gives a prediction, not a diagnosis. We have not yet measured its accuracy on field photos, so confirm important decisions with a local agronomist."
         },
         {
             q: "How do I take a good photo for analysis?",
@@ -34,7 +35,7 @@ const SupportPage = () => {
         },
         {
             q: "Is my farm data kept private?",
-            a: "Yes, we use bank-grade encryption to store your data. We never share your personal farm details with third parties without consent."
+            a: "Your account and analysis history are stored in the app's database. We have not yet published a formal privacy policy or security review, so do not upload anything you would not share with us."
         },
         {
             q: "Can I use the app offline?",
@@ -143,6 +144,10 @@ const SupportPage = () => {
                                     className="w-full h-32 px-4 py-3 rounded-xl bg-[#f6f8f6] dark:bg-[#1a2c1e] border-none text-text-main dark:text-white resize-none focus:ring-2 focus:ring-primary/20"
                                 />
                             </div>
+
+                            {submitError && (
+                                <p role="alert" className="rounded-xl bg-red-50 text-red-700 px-4 py-3 text-sm">{submitError}</p>
+                            )}
 
                             <button
                                 type="submit"

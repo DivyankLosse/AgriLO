@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { useLanguage } from '../context/LanguageContext';
 import { useNavigate, Navigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { auth, RecaptchaVerifier } from '../utils/firebase';
 import { signInWithPhoneNumber } from "firebase/auth";
 
 const AuthPage = () => {
-    const { t } = useLanguage();
     const { login, register, user, loginWithFirebase } = useAuth();
     const [isLogin, setIsLogin] = useState(true);
     const [isPhoneLogin, setIsPhoneLogin] = useState(false);
@@ -47,7 +45,7 @@ const AuthPage = () => {
         if (!window.recaptchaVerifier) {
             window.recaptchaVerifier = new RecaptchaVerifier(auth, containerId, {
                 'size': 'invisible',
-                'callback': (response) => {
+                'callback': () => {
                     console.log("Recaptcha resolved");
                 }
             });

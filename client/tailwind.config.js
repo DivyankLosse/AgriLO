@@ -26,8 +26,13 @@ export default {
                 "text-primary-dark": "#f0f4f0",  // Landing page compat
             },
             fontFamily: {
-                "display": ["Source Serif 4", "Georgia", "serif"],
-                "sans": ["Inter", "system-ui", "sans-serif"]
+                "display": ["Fraunces", "Georgia", "serif"],
+                "sans": ["Instrument Sans", "system-ui", "sans-serif"]
+            },
+            fontSize: {
+                "body": ["1rem", { lineHeight: "1.6" }],
+                "lead": ["1.25rem", { lineHeight: "1.5" }],
+                "display": ["clamp(2.75rem, 8vw, 6rem)", { lineHeight: "0.95", letterSpacing: "-0.03em" }]
             },
             borderRadius: {
                 "DEFAULT": "0.25rem",

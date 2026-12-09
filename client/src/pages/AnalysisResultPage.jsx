@@ -131,32 +131,32 @@ const AnalysisResultPage = () => {
 
                 {/* Left Column: Image & Quick Stats */}
                 <div className="flex flex-col gap-6">
-                    <div className="w-full relative rounded-2xl overflow-hidden shadow-sm border border-[#f0f4f0] dark:border-[#2a3c2e] bg-black">
+                    <div className="w-full relative rounded overflow-hidden shadow-sm border border-[#f0f4f0] dark:border-[#2a3c2e] bg-black">
                         <img
                             src={image}
                             alt="Analyzed Crop"
                             className="w-full h-auto max-h-[500px] object-contain mx-auto"
                         />
                         {showConfidence && (
-                            <div className={`absolute top-4 left-4 px-4 py-2 rounded-xl font-bold backdrop-blur-md shadow-sm ${statusColor}`}>
+                            <div className={`absolute top-4 left-4 px-4 py-2 rounded font-bold backdrop-blur-md shadow-sm ${statusColor}`}>
                                 {Number(result.confidence).toFixed(0)}% Confidence
                             </div>
                         )}
                     </div>
 
-                    <div className="p-6 rounded-2xl bg-white dark:bg-surface-dark border border-[#f0f4f0] dark:border-[#2a3c2e] shadow-sm">
+                    <div className="p-6 rounded bg-white dark:bg-surface-dark border border-[#f0f4f0] dark:border-[#2a3c2e] shadow-sm">
                         <h3 className="text-lg font-bold text-text-main dark:text-white mb-4">Analysis Details</h3>
                         <div className="grid grid-cols-2 gap-4">
-                            <div className="p-4 rounded-xl bg-[#f0f4f0] dark:bg-white/5">
+                            <div className="p-4 rounded bg-[#f0f4f0] dark:bg-white/5">
                                 <span className="text-xs text-text-light dark:text-text-secondary-dark font-bold uppercase tracking-wider">Detected Issue</span>
-                                <p className={`text-lg font-black mt-1 ${isHealthy ? 'text-green-600' : (isUnknown ? 'text-gray-500' : 'text-red-500')}`}>
+                                <p className={`text-lg font-semibold mt-1 ${isHealthy ? 'text-green-600' : (isUnknown ? 'text-gray-500' : 'text-red-500')}`}>
                                     {isHealthy ? 'Healthy' : (isUnknown ? 'Inconclusive' : 'Diseased')}
                                 </p>
                                 {!isHealthy && <p className="text-xs text-text-light mt-1">{cleanDiseaseName}</p>}
                             </div>
-                            <div className="p-4 rounded-xl bg-[#f0f4f0] dark:bg-white/5">
+                            <div className="p-4 rounded bg-[#f0f4f0] dark:bg-white/5">
                                 <span className="text-xs text-text-light dark:text-text-secondary-dark font-bold uppercase tracking-wider">Date</span>
-                                <p className="text-lg font-black mt-1 text-text-main dark:text-white">{new Date().toLocaleDateString()}</p>
+                                <p className="text-lg font-semibold mt-1 text-text-main dark:text-white">{new Date().toLocaleDateString()}</p>
                             </div>
                         </div>
                     </div>
@@ -164,12 +164,12 @@ const AnalysisResultPage = () => {
 
                 {/* Right Column: Diagnosis & Action */}
                 <div className="flex flex-col gap-6">
-                    <div className={`p-8 rounded-2xl bg-white dark:bg-surface-dark border-2 ${borderColor} shadow-sm relative overflow-hidden`}>
+                    <div className={`p-8 rounded bg-white dark:bg-surface-dark border-2 ${borderColor} shadow-sm relative overflow-hidden`}>
                         {/* Background Accent */}
                         <div className={`absolute top-0 right-0 p-16 opacity-5 pointer-events-none rounded-bl-full ${isHealthy ? 'bg-green-500' : 'bg-red-500'}`}></div>
 
                         <div className="mb-6">
-                            <h2 className="text-3xl font-black text-text-main dark:text-white leading-tight mb-2">
+                            <h2 className="text-3xl font-semibold text-text-main dark:text-white leading-tight mb-2">
                                 {isHealthy ? 'Great News! Your crop is healthy.' : (isUnknown ? 'Analysis Inconclusive' : 'Attention Required!')}
                             </h2>
                             <p className="text-text-light dark:text-text-secondary-dark text-lg leading-relaxed">
@@ -186,7 +186,7 @@ const AnalysisResultPage = () => {
                                     </h3>
                                     <ul className="space-y-3">
                                         {normalizedTreatments.map((step, idx) => (
-                                            <li key={idx} className="flex items-start gap-3 p-3 rounded-xl bg-[#f0f4f0] dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 border border-transparent hover:border-[#dbe6dc] transition-all">
+                                            <li key={idx} className="flex items-start gap-3 p-3 rounded bg-[#f0f4f0] dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 border border-transparent hover:border-[#dbe6dc] transition-all">
                                                 <span className="flex-shrink-0 size-6 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs mt-0.5">{idx + 1}</span>
                                                 <span className="text-text-main dark:text-white font-medium">{step}</span>
                                             </li>
@@ -197,13 +197,13 @@ const AnalysisResultPage = () => {
                                 <div className="flex gap-4">
                                     <button
                                         onClick={handleBuyFungicides}
-                                        className="flex-1 h-14 rounded-xl bg-primary hover:bg-green-600 text-white font-bold shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2">
+                                        className="flex-1 h-14 rounded bg-primary hover:bg-green-600 text-white font-bold  transition-all flex items-center justify-center gap-2">
                                         <span className="material-symbols-outlined">shopping_cart</span>
                                         Buy Fungicides
                                     </button>
                                     <button
                                         onClick={handleAskExpert}
-                                        className="flex-1 h-14 rounded-xl border-2 border-primary text-primary hover:bg-primary/5 font-bold transition-all flex items-center justify-center gap-2">
+                                        className="flex-1 h-14 rounded border-2 border-primary text-primary hover:bg-primary/5 font-bold transition-all flex items-center justify-center gap-2">
                                         <span className="material-symbols-outlined">forum</span>
                                         Ask Expert
                                     </button>
@@ -213,11 +213,11 @@ const AnalysisResultPage = () => {
 
                         {isHealthy && (
                             <div className="flex gap-4">
-                                <button onClick={() => navigate('/detect')} className="flex-1 h-14 rounded-xl bg-primary hover:bg-green-600 text-white font-bold shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2">
+                                <button onClick={() => navigate('/detect')} className="flex-1 h-14 rounded bg-primary hover:bg-green-600 text-white font-bold  transition-all flex items-center justify-center gap-2">
                                     <span className="material-symbols-outlined">add_a_photo</span>
                                     Scan Another
                                 </button>
-                                <button onClick={() => navigate('/dashboard')} className="flex-1 h-14 rounded-xl border-2 border-[#f0f4f0] dark:border-[#2a3c2e] text-text-main dark:text-white hover:bg-[#f0f4f0] font-bold transition-all flex items-center justify-center gap-2">
+                                <button onClick={() => navigate('/dashboard')} className="flex-1 h-14 rounded border-2 border-[#f0f4f0] dark:border-[#2a3c2e] text-text-main dark:text-white hover:bg-[#f0f4f0] font-bold transition-all flex items-center justify-center gap-2">
                                     <span className="material-symbols-outlined">dashboard</span>
                                     Dashboard
                                 </button>
@@ -227,11 +227,11 @@ const AnalysisResultPage = () => {
 
                     {/* Similar Cases / Community */}
                     {!isHealthy && similarCases.length > 0 && (
-                        <div className="p-6 rounded-2xl bg-white dark:bg-surface-dark border border-[#f0f4f0] dark:border-[#2a3c2e] shadow-sm">
+                        <div className="p-6 rounded bg-white dark:bg-surface-dark border border-[#f0f4f0] dark:border-[#2a3c2e] shadow-sm">
                             <h3 className="text-lg font-bold text-text-main dark:text-white mb-4">Similar Cases in Your Area</h3>
                             <div className="flex gap-4 overflow-x-auto pb-2">
                                 {similarCases.map((scan) => (
-                                    <div key={scan.id} className="min-w-[150px] rounded-xl overflow-hidden border border-[#f0f4f0] dark:border-[#2a3c2e] bg-white cursor-pointer hover:shadow-md transition-all" onClick={() => navigate('/analysis/result', { state: { result: { disease: scan.disease }, image: scan.image } })}>
+                                    <div key={scan.id} className="min-w-[150px] rounded overflow-hidden border border-[#f0f4f0] dark:border-[#2a3c2e] bg-white cursor-pointer hover:shadow-md transition-all" onClick={() => navigate('/analysis/result', { state: { result: { disease: scan.disease }, image: scan.image } })}>
                                         <img src={scan.image} className="w-full h-24 object-cover" alt="Similar case" />
                                         <div className="p-3">
                                             <p className="font-bold text-xs text-text-main dark:text-white truncate">{scan.disease?.split('___')[1] || scan.disease}</p>

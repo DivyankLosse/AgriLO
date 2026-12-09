@@ -53,7 +53,7 @@ const BookingPage = () => {
     return (
         <div className="flex flex-col gap-8 max-w-2xl mx-auto w-full pb-10">
             <div className="flex flex-col gap-2">
-                <h1 className="text-3xl font-black text-text-main dark:text-white leading-tight tracking-[-0.033em]">
+                <h1 className="text-3xl font-semibold text-text-main dark:text-white leading-tight tracking-[-0.033em]">
                     Book a Soil Test
                 </h1>
                 <p className="text-text-light dark:text-text-secondary-dark">
@@ -61,8 +61,8 @@ const BookingPage = () => {
                 </p>
             </div>
 
-            <div className="bg-white dark:bg-surface-dark p-6 rounded-2xl border border-[#f0f4f0] dark:border-[#2a3c2e] shadow-sm">
-                <div className="mb-6 bg-primary/10 p-4 rounded-xl flex items-center gap-4">
+            <div className="bg-white dark:bg-surface-dark p-6 rounded border border-[#f0f4f0] dark:border-[#2a3c2e] shadow-sm">
+                <div className="mb-6 bg-primary/10 p-4 rounded flex items-center gap-4">
                     <div className="size-12 rounded-full bg-primary flex items-center justify-center text-white">
                         <span className="material-symbols-outlined text-2xl">science</span>
                     </div>
@@ -70,7 +70,7 @@ const BookingPage = () => {
                         <p className="font-bold text-primary text-lg">Soil Testing Package</p>
                         <p className="text-sm text-text-light dark:text-text-secondary-dark">Includes ph, NPK, Moisture, and Expert Report</p>
                     </div>
-                    <div className="ml-auto font-black text-2xl text-text-main dark:text-white">
+                    <div className="ml-auto font-semibold text-2xl text-text-main dark:text-white">
                         ₹199
                     </div>
                 </div>
@@ -85,7 +85,7 @@ const BookingPage = () => {
                                 value={formData.name}
                                 onChange={handleChange}
                                 type="text"
-                                className="h-12 px-4 rounded-xl bg-[#f6f8f6] dark:bg-[#1a2c1e] dark:text-white border-none focus:ring-2 focus:ring-primary/50"
+                                className="h-12 px-4 rounded bg-[#f6f8f6] dark:bg-[#1a2c1e] dark:text-white border-none focus:ring-2 focus:ring-primary/50"
                                 placeholder="Your Name"
                             />
                         </div>
@@ -97,7 +97,7 @@ const BookingPage = () => {
                                 value={formData.phone}
                                 onChange={handleChange}
                                 type="tel"
-                                className="h-12 px-4 rounded-xl bg-[#f6f8f6] dark:bg-[#1a2c1e] dark:text-white border-none focus:ring-2 focus:ring-primary/50"
+                                className="h-12 px-4 rounded bg-[#f6f8f6] dark:bg-[#1a2c1e] dark:text-white border-none focus:ring-2 focus:ring-primary/50"
                                 placeholder="Phone Number"
                             />
                         </div>
@@ -111,7 +111,7 @@ const BookingPage = () => {
                             value={formData.address}
                             onChange={handleChange}
                             rows="2"
-                            className="p-4 rounded-xl bg-[#f6f8f6] dark:bg-[#1a2c1e] dark:text-white border-none focus:ring-2 focus:ring-primary/50 resize-none"
+                            className="p-4 rounded bg-[#f6f8f6] dark:bg-[#1a2c1e] dark:text-white border-none focus:ring-2 focus:ring-primary/50 resize-none"
                             placeholder="Farm Address / Location"
                         ></textarea>
                     </div>
@@ -125,7 +125,7 @@ const BookingPage = () => {
                                 value={formData.date}
                                 onChange={handleChange}
                                 type="date"
-                                className="h-12 px-4 rounded-xl bg-[#f6f8f6] dark:bg-[#1a2c1e] dark:text-white border-none focus:ring-2 focus:ring-primary/50"
+                                className="h-12 px-4 rounded bg-[#f6f8f6] dark:bg-[#1a2c1e] dark:text-white border-none focus:ring-2 focus:ring-primary/50"
                             />
                         </div>
                         <div className="flex flex-col gap-1">
@@ -135,7 +135,7 @@ const BookingPage = () => {
                                 name="time"
                                 value={formData.time}
                                 onChange={handleChange}
-                                className="h-12 px-4 rounded-xl bg-[#f6f8f6] dark:bg-[#1a2c1e] dark:text-white border-none focus:ring-2 focus:ring-primary/50 cursor-pointer"
+                                className="h-12 px-4 rounded bg-[#f6f8f6] dark:bg-[#1a2c1e] dark:text-white border-none focus:ring-2 focus:ring-primary/50 cursor-pointer"
                             >
                                 <option value="">Select Time</option>
                                 <option value="morning">Morning (9 AM - 12 PM)</option>
@@ -151,7 +151,7 @@ const BookingPage = () => {
                             <button
                                 type="button"
                                 onClick={() => { setPaymentMethod('pay_later'); setShowQR(false); }}
-                                className={`h-12 rounded-xl border-2 flex items-center justify-center gap-2 font-bold transition-all ${paymentMethod === 'pay_later' ? 'border-primary bg-primary/5 text-primary' : 'border-[#dbe6dc] dark:border-[#4a5c4e] text-text-light'}`}
+                                className={`h-12 rounded border-2 flex items-center justify-center gap-2 font-bold transition-all ${paymentMethod === 'pay_later' ? 'border-primary bg-primary/5 text-primary' : 'border-[#dbe6dc] dark:border-[#4a5c4e] text-text-light'}`}
                             >
                                 <span className="material-symbols-outlined">schedule</span>
                                 Pay Later
@@ -159,7 +159,7 @@ const BookingPage = () => {
                             <button
                                 type="button"
                                 onClick={() => { setPaymentMethod('upi'); setShowQR(true); }}
-                                className={`h-12 rounded-xl border-2 flex items-center justify-center gap-2 font-bold transition-all ${paymentMethod === 'upi' ? 'border-primary bg-primary/5 text-primary' : 'border-[#dbe6dc] dark:border-[#4a5c4e] text-text-light'}`}
+                                className={`h-12 rounded border-2 flex items-center justify-center gap-2 font-bold transition-all ${paymentMethod === 'upi' ? 'border-primary bg-primary/5 text-primary' : 'border-[#dbe6dc] dark:border-[#4a5c4e] text-text-light'}`}
                             >
                                 <span className="material-symbols-outlined">qr_code_2</span>
                                 Pay Now (UPI)
@@ -168,9 +168,9 @@ const BookingPage = () => {
                     </div>
 
                     {showQR && (
-                        <div className="flex flex-col items-center gap-4 p-6 bg-[#f0f4f0] dark:bg-[#1a2c1e] rounded-2xl border-2 border-dashed border-primary/30 mt-2 animate-in fade-in zoom-in duration-300">
+                        <div className="flex flex-col items-center gap-4 p-6 bg-[#f0f4f0] dark:bg-[#1a2c1e] rounded border-2 border-dashed border-primary/30 mt-2 animate-in fade-in zoom-in duration-300">
                             <p className="font-bold text-text-main dark:text-white">Scan QR to Pay ₹199</p>
-                            <div className="bg-white p-3 rounded-xl shadow-md">
+                            <div className="bg-white p-3 rounded shadow-md">
                                 <img src={qrCodeUrl} alt="UPI QR Code" className="size-40" />
                             </div>
                             <div className="text-center">
@@ -183,7 +183,7 @@ const BookingPage = () => {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="mt-4 h-14 rounded-xl bg-primary text-white font-bold text-lg shadow-lg hover:bg-green-600 transition-all flex items-center justify-center gap-2"
+                        className="mt-4 h-14 rounded bg-primary text-white font-bold text-lg  hover:bg-green-600 transition-all flex items-center justify-center gap-2"
                     >
                         {loading ? 'Processing...' : (paymentMethod === 'upi' ? 'Confirm & Book' : 'Book Appointment')}
                         {!loading && <span className="material-symbols-outlined">arrow_forward</span>}

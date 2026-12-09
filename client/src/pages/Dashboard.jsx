@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../hooks/useLanguage';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 
@@ -106,14 +106,14 @@ const Dashboard = () => {
             {/* Header Section */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
-                    <h1 className="text-3xl font-black leading-tight text-text-main dark:text-white tracking-[-0.033em]">
+                    <h1 className="text-3xl font-semibold leading-tight text-text-main dark:text-white tracking-[-0.033em]">
                         {t('hello')}, {user?.name?.split(' ')[0] || 'Farmer'}! ☀️
                     </h1>
                     <p className="text-text-light dark:text-text-secondary-dark font-medium mt-1">
                         Here's what's happening on your farm today.
                     </p>
                 </div>
-                <Link to="/detect" className="hidden md:flex items-center gap-2 bg-primary hover:bg-green-500 text-white px-6 py-3 rounded-xl font-bold shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5">
+                <Link to="/detect" className="hidden md:flex items-center gap-2 bg-primary hover:bg-green-500 text-white px-6 py-3 rounded font-bold  transition-all hover:-translate-y-0.5">
                     <span className="material-symbols-outlined">add_a_photo</span>
                     {t('new_scan')}
                 </Link>
@@ -122,9 +122,9 @@ const Dashboard = () => {
             {/* Stats Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {stats.map((stat, index) => (
-                    <div key={index} className={`p-5 rounded-2xl bg-white dark:bg-surface-dark border ${stat.borderColor} shadow-sm flex flex-col gap-3 group hover:shadow-md transition-all`}>
+                    <div key={index} className={`p-5 rounded bg-white dark:bg-surface-dark border ${stat.borderColor} shadow-sm flex flex-col gap-3 group hover:shadow-md transition-all`}>
                         <div className="flex justify-between items-start">
-                            <div className={`p-3 rounded-xl ${stat.bg} ${stat.color}`}>
+                            <div className={`p-3 rounded ${stat.bg} ${stat.color}`}>
                                 <span className="material-symbols-outlined">{stat.icon}</span>
                             </div>
                             {index === 0 && <span className="bg-primary/20 text-primary text-xs font-bold px-2 py-1 rounded-full">8.5/10</span>}
@@ -147,7 +147,7 @@ const Dashboard = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {/* New Scan Card (Mobile visible) */}
-                    <Link to="/detect" className="md:hidden flex flex-col items-center justify-center p-6 border-2 border-dashed border-primary/30 rounded-2xl bg-primary/5 hover:bg-primary/10 transition-colors gap-3">
+                    <Link to="/detect" className="md:hidden flex flex-col items-center justify-center p-6 border-2 border-dashed border-primary/30 rounded bg-primary/5 hover:bg-primary/10 transition-colors gap-3">
                         <div className="size-12 rounded-full bg-primary/20 flex items-center justify-center text-primary">
                             <span className="material-symbols-outlined text-2xl">add</span>
                         </div>
@@ -155,8 +155,8 @@ const Dashboard = () => {
                     </Link>
 
                     {recentScans.length > 0 ? recentScans.map((scan) => (
-                        <div key={scan.id} className="bg-white dark:bg-surface-dark rounded-2xl p-4 shadow-sm border border-[#f0f4f0] dark:border-[#2a3c2e] hover:border-primary/50 transition-all group overflow-hidden">
-                            <div className="relative aspect-[4/3] rounded-xl overflow-hidden mb-4 bg-gray-100">
+                        <div key={scan.id} className="bg-white dark:bg-surface-dark rounded p-4 shadow-sm border border-[#f0f4f0] dark:border-[#2a3c2e] hover:border-primary/50 transition-all group overflow-hidden">
+                            <div className="relative aspect-[4/3] rounded overflow-hidden mb-4 bg-gray-100">
                                 <div className="absolute top-2 right-2 z-10">
                                     <span className={`px-3 py-1 rounded-full text-xs font-bold backdrop-blur-md ${getStatusColor(scan.status)}`}>
                                         {scan.status}
@@ -198,7 +198,7 @@ const Dashboard = () => {
                     )}
 
                     {/* Upload Placeholder for Desktop */}
-                    <Link to="/detect" className="hidden md:flex flex-col items-center justify-center p-6 border-2 border-dashed border-[#dbe6dc] dark:border-[#2a3c2e] rounded-2xl bg-[#f0f4f0]/50 dark:bg-white/5 hover:border-primary hover:bg-primary/5 transition-all gap-4 group">
+                    <Link to="/detect" className="hidden md:flex flex-col items-center justify-center p-6 border-2 border-dashed border-[#dbe6dc] dark:border-[#2a3c2e] rounded bg-[#f0f4f0]/50 dark:bg-white/5 hover:border-primary hover:bg-primary/5 transition-all gap-4 group">
                         <div className="size-16 rounded-full bg-white dark:bg-[#2a3c2e] shadow-sm flex items-center justify-center text-text-light dark:text-gray-400 group-hover:text-primary group-hover:scale-110 transition-all">
                             <span className="material-symbols-outlined text-3xl">add_a_photo</span>
                         </div>
@@ -221,7 +221,7 @@ const Dashboard = () => {
                     <button
                         key={idx}
                         onClick={tool.action}
-                        className="flex flex-col items-center justify-center gap-3 p-6 bg-white dark:bg-surface-dark rounded-2xl border border-[#f0f4f0] dark:border-[#2a3c2e] hover:shadow-md transition-all active:scale-95"
+                        className="flex flex-col items-center justify-center gap-3 p-6 bg-white dark:bg-surface-dark rounded border border-[#f0f4f0] dark:border-[#2a3c2e] hover:shadow-md transition-all active:scale-95"
                     >
                         <div className={`size-12 rounded-full ${tool.bg} dark:bg-white/10 flex items-center justify-center ${tool.color}`}>
                             <span className="material-symbols-outlined text-2xl">{tool.icon}</span>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import api from '../services/api';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../hooks/useLanguage';
 
 const ChatPage = () => {
     const { language } = useLanguage();
@@ -66,7 +66,7 @@ const ChatPage = () => {
     ];
 
     return (
-        <div className="flex flex-col h-[calc(100vh-140px)] md:h-[calc(100vh-100px)] max-w-5xl mx-auto w-full bg-white dark:bg-surface-dark rounded-2xl border border-[#f0f4f0] dark:border-[#2a3c2e] shadow-sm overflow-hidden relative">
+        <div className="flex flex-col h-[calc(100vh-140px)] md:h-[calc(100vh-100px)] max-w-5xl mx-auto w-full bg-white dark:bg-surface-dark rounded border border-[#f0f4f0] dark:border-[#2a3c2e] shadow-sm overflow-hidden relative">
 
             {/* Header */}
             <div className="bg-white dark:bg-surface-dark border-b border-[#f0f4f0] dark:border-[#2a3c2e] p-4 flex items-center justify-between z-10">
@@ -107,7 +107,7 @@ const ChatPage = () => {
                                     </div>
                                 )}
                                 <div className={`
-                                    max-w-[85%] md:max-w-[70%] p-4 rounded-2xl text-sm leading-relaxed shadow-sm
+                                    max-w-[85%] md:max-w-[70%] p-4 rounded text-sm leading-relaxed shadow-sm
                                     ${isBot
                                         ? 'bg-white dark:bg-surface-light text-text-main rounded-tl-none border border-[#e0e6e0] dark:border-[#2a3c2e] dark:text-gray-200'
                                         : 'bg-primary text-white rounded-tr-none'}
@@ -128,7 +128,7 @@ const ChatPage = () => {
                             <div className="size-8 rounded-full bg-primary flex items-center justify-center text-white flex-shrink-0 mt-2">
                                 <span className="material-symbols-outlined text-sm">smart_toy</span>
                             </div>
-                            <div className="bg-white dark:bg-surface-light p-4 rounded-2xl rounded-tl-none border border-[#e0e6e0] dark:border-[#2a3c2e] flex items-center gap-1">
+                            <div className="bg-white dark:bg-surface-light p-4 rounded rounded-tl-none border border-[#e0e6e0] dark:border-[#2a3c2e] flex items-center gap-1">
                                 <span className="size-2 bg-gray-400 rounded-full animate-bounce delay-0"></span>
                                 <span className="size-2 bg-gray-400 rounded-full animate-bounce delay-100"></span>
                                 <span className="size-2 bg-gray-400 rounded-full animate-bounce delay-200"></span>
@@ -165,13 +165,13 @@ const ChatPage = () => {
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
                         placeholder="Type your question..."
-                        className="flex-1 bg-[#f6f8f6] dark:bg-[#1a2c1e] text-text-main dark:text-white border-none rounded-xl px-4 py-3.5 focus:ring-2 focus:ring-primary/20 placeholder:text-gray-400"
+                        className="flex-1 bg-[#f6f8f6] dark:bg-[#1a2c1e] text-text-main dark:text-white border-none rounded px-4 py-3.5 focus:ring-2 focus:ring-primary/20 placeholder:text-gray-400"
                         disabled={loading}
                     />
                     <button
                         type="submit"
                         disabled={!input.trim() || loading}
-                        className="p-3 rounded-xl bg-primary text-white hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-primary/20 transition-all flex items-center justify-center aspect-square"
+                        className="p-3 rounded bg-primary text-white hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed  transition-all flex items-center justify-center aspect-square"
                     >
                         <span className="material-symbols-outlined">send</span>
                     </button>

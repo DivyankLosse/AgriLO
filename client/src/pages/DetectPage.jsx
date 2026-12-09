@@ -64,7 +64,7 @@ const DetectPage = () => {
     return (
         <div className="flex flex-col gap-8 max-w-4xl mx-auto w-full">
             <div className="text-center md:text-left">
-                <h1 className="text-3xl font-black text-text-main dark:text-white leading-tight tracking-[-0.033em]">
+                <h1 className="text-3xl font-semibold text-text-main dark:text-white leading-tight tracking-[-0.033em]">
                     Upload Crop Data
                 </h1>
                 <p className="text-text-light dark:text-text-secondary-dark mt-2">
@@ -73,7 +73,7 @@ const DetectPage = () => {
             </div>
 
             <div className={`
-                relative flex flex-col items-center justify-center w-full min-h-[400px] rounded-3xl border-4 border-dashed transition-all duration-300
+                relative flex flex-col items-center justify-center w-full min-h-[400px] rounded-lg border-4 border-dashed transition-all duration-300
                 ${isDragActive ? 'border-primary bg-primary/5 scale-[1.01]' : 'border-[#dbe6dc] dark:border-[#2a3c2e] bg-white dark:bg-surface-dark'}
                 ${preview ? 'border-solid border-none p-0 overflow-hidden' : 'p-10'}
             `}>
@@ -111,7 +111,7 @@ const DetectPage = () => {
             </div>
 
             {error && (
-                <div className="p-4 rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-300 text-center font-medium">
+                <div className="p-4 rounded bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-300 text-center font-medium">
                     {error}
                 </div>
             )}
@@ -121,7 +121,7 @@ const DetectPage = () => {
                     onClick={handleAnalyze}
                     disabled={!file || loading}
                     className={`
-                        w-full md:w-auto min-w-[300px] h-14 rounded-xl font-bold text-lg shadow-lg flex items-center justify-center gap-3 transition-all
+                        w-full md:w-auto min-w-[300px] h-14 rounded font-bold text-lg  flex items-center justify-center gap-3 transition-all
                         ${!file || loading
                             ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
                             : 'bg-primary text-white hover:bg-green-600 hover:scale-[1.02] shadow-primary/30'}
@@ -149,7 +149,7 @@ const DetectPage = () => {
                         { name: 'Corn_Leaf_001.jpg', date: 'Today, 10:30 AM', size: '2.4 MB', status: 'Completed' },
                         { name: 'Tomato_Blight_Test.png', date: 'Yesterday, 4:15 PM', size: '1.8 MB', status: 'Completed' }
                     ].map((item, idx) => (
-                        <div key={idx} className="flex items-center justify-between p-4 bg-white dark:bg-surface-dark border border-[#f0f4f0] dark:border-[#2a3c2e] rounded-xl hover:bg-gray-50 dark:hover:bg-white/5 transition-colors cursor-pointer">
+                        <div key={idx} className="flex items-center justify-between p-4 bg-white dark:bg-surface-dark border border-[#f0f4f0] dark:border-[#2a3c2e] rounded hover:bg-gray-50 dark:hover:bg-white/5 transition-colors cursor-pointer">
                             <div className="flex items-center gap-4">
                                 <div className="size-10 rounded-lg bg-[#f0f4f0] dark:bg-[#2a3c2e] flex items-center justify-center text-primary">
                                     <span className="material-symbols-outlined">image</span>

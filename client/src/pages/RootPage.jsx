@@ -72,7 +72,7 @@ const RootPage = () => {
     return (
         <div className="flex flex-col gap-8 max-w-4xl mx-auto w-full pb-10">
             <div className="text-center md:text-left">
-                <h1 className="text-3xl font-black text-text-main dark:text-white leading-tight tracking-[-0.033em]">
+                <h1 className="text-3xl font-semibold text-text-main dark:text-white leading-tight tracking-[-0.033em]">
                     Root Health Checks
                 </h1>
                 <p className="text-text-light dark:text-text-secondary-dark mt-2">
@@ -81,7 +81,7 @@ const RootPage = () => {
             </div>
 
             <div className={`
-                relative flex flex-col items-center justify-center w-full min-h-[400px] rounded-3xl border-4 border-dashed transition-all duration-300
+                relative flex flex-col items-center justify-center w-full min-h-[400px] rounded-lg border-4 border-dashed transition-all duration-300
                 ${isDragActive ? 'border-primary bg-primary/5 scale-[1.01]' : 'border-[#dbe6dc] dark:border-[#2a3c2e] bg-white dark:bg-surface-dark'}
                 ${preview ? 'border-solid border-none p-0 overflow-hidden' : 'p-10'}
             `}>
@@ -119,7 +119,7 @@ const RootPage = () => {
             </div>
 
             {error && (
-                <div className="p-4 rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-300 text-center font-medium">
+                <div className="p-4 rounded bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-300 text-center font-medium">
                     {error}
                 </div>
             )}
@@ -129,7 +129,7 @@ const RootPage = () => {
                     onClick={handleAnalyze}
                     disabled={!file || loading}
                     className={`
-                        w-full md:w-auto min-w-[300px] h-14 rounded-xl font-bold text-lg shadow-lg flex items-center justify-center gap-3 transition-all
+                        w-full md:w-auto min-w-[300px] h-14 rounded font-bold text-lg  flex items-center justify-center gap-3 transition-all
                         ${!file || loading
                             ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
                             : 'bg-primary text-white hover:bg-green-600 hover:scale-[1.02] shadow-primary/30'}
@@ -156,7 +156,7 @@ const RootPage = () => {
                     { title: 'Clean Dirt', desc: 'Wash off excess soil for better accuracy.', icon: 'water_drop' },
                     { title: 'Good Lighting', desc: 'Take photo in bright daylight.', icon: 'wb_sunny' }
                 ].map((item, i) => (
-                    <div key={i} className="p-4 rounded-2xl bg-white dark:bg-surface-dark border border-[#f0f4f0] dark:border-[#2a3c2e] flex items-center gap-4">
+                    <div key={i} className="p-4 rounded bg-white dark:bg-surface-dark border border-[#f0f4f0] dark:border-[#2a3c2e] flex items-center gap-4">
                         <div className="size-10 rounded-full bg-[#f0f4f0] dark:bg-white/5 flex items-center justify-center text-primary">
                             <span className="material-symbols-outlined">{item.icon}</span>
                         </div>

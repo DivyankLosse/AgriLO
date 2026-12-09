@@ -62,7 +62,7 @@ const AnalyticsPage = () => {
         <div className="flex flex-col gap-8 max-w-6xl mx-auto w-full pb-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
-                    <h1 className="text-3xl font-black text-text-main dark:text-white leading-tight tracking-[-0.033em]">
+                    <h1 className="text-3xl font-semibold text-text-main dark:text-white leading-tight tracking-[-0.033em]">
                         Farm Analytics
                     </h1>
                     <p className="text-text-light dark:text-text-secondary-dark mt-1">
@@ -76,11 +76,11 @@ const AnalyticsPage = () => {
                                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                                 <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
                             </span>
-                            <span className="text-[10px] font-black uppercase tracking-wider text-green-700 dark:text-green-400">Live Sync</span>
+                            <span className="text-[10px] font-semibold uppercase tracking-wider text-green-700 dark:text-green-400">Live Sync</span>
                         </div>
                         <span className="text-[10px] text-text-light dark:text-text-secondary-dark font-medium">Last Updated: {lastUpdated}</span>
                     </div>
-                    <button onClick={fetchAnalytics} className="flex items-center gap-2 bg-white dark:bg-surface-dark px-4 py-2 rounded-xl border border-[#f0f4f0] dark:border-[#2a3c2e] text-sm font-bold text-text-main dark:text-white shadow-sm hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+                    <button onClick={fetchAnalytics} className="flex items-center gap-2 bg-white dark:bg-surface-dark px-4 py-2 rounded border border-[#f0f4f0] dark:border-[#2a3c2e] text-sm font-bold text-text-main dark:text-white shadow-sm hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
                         <span className="material-symbols-outlined">refresh</span>
                         Refresh
                     </button>
@@ -90,7 +90,7 @@ const AnalyticsPage = () => {
             {/* Charts Section */}
             <div className="grid lg:grid-cols-2 gap-8">
                 {/* Live Soil Monitor & Problems */}
-                <div className="p-6 rounded-2xl bg-white dark:bg-surface-dark border border-[#f0f4f0] dark:border-[#2a3c2e] shadow-sm flex flex-col">
+                <div className="p-6 rounded bg-white dark:bg-surface-dark border border-[#f0f4f0] dark:border-[#2a3c2e] shadow-sm flex flex-col">
                     <div className="flex items-center justify-between mb-6">
                         <h3 className="text-lg font-bold text-text-main dark:text-white">Live Soil Monitor</h3>
                         <span className={`px-3 py-1 rounded-full text-xs font-bold ${data.soil_status === 'Critical' ? 'bg-red-100 text-red-700' :
@@ -106,14 +106,14 @@ const AnalyticsPage = () => {
                         {data.soil_problems.length > 0 ? (
                             <div className="space-y-3">
                                 {data.soil_problems.map((problem, i) => (
-                                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-800/20 text-red-700 dark:text-red-400">
+                                    <div key={i} className="flex items-start gap-3 p-4 rounded bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-800/20 text-red-700 dark:text-red-400">
                                         <span className="material-symbols-outlined text-red-500">warning</span>
                                         <span className="text-sm font-bold leading-tight">{problem}</span>
                                     </div>
                                 ))}
                             </div>
                         ) : (
-                            <div className="flex flex-col items-center justify-center p-8 bg-[#f0f4f0] dark:bg-white/5 rounded-2xl border border-dashed border-gray-300 dark:border-white/10">
+                            <div className="flex flex-col items-center justify-center p-8 bg-[#f0f4f0] dark:bg-white/5 rounded border border-dashed border-gray-300 dark:border-white/10">
                                 <span className="material-symbols-outlined text-green-500 text-4xl mb-2">check_circle</span>
                                 <p className="text-sm text-text-light dark:text-text-secondary-dark font-medium text-center">No critical soil problems detected. Conditions are optimal.</p>
                             </div>
@@ -122,7 +122,7 @@ const AnalyticsPage = () => {
                 </div>
 
                 {/* Distribution Chart (Disease Stats) */}
-                <div className="p-6 rounded-2xl bg-white dark:bg-surface-dark border border-[#f0f4f0] dark:border-[#2a3c2e] shadow-sm h-[400px]">
+                <div className="p-6 rounded bg-white dark:bg-surface-dark border border-[#f0f4f0] dark:border-[#2a3c2e] shadow-sm h-[400px]">
                     <h3 className="text-lg font-bold text-text-main dark:text-white mb-6">Disease Frequency</h3>
                     {data.disease_stats.length > 0 ? (
                         <ResponsiveContainer width="100%" height="85%">
@@ -144,7 +144,7 @@ const AnalyticsPage = () => {
             </div>
 
             {/* Live Nutrient Timeline - Full Width */}
-            <div className="p-6 rounded-2xl bg-white dark:bg-surface-dark border border-[#f0f4f0] dark:border-[#2a3c2e] shadow-sm h-[400px]">
+            <div className="p-6 rounded bg-white dark:bg-surface-dark border border-[#f0f4f0] dark:border-[#2a3c2e] shadow-sm h-[400px]">
                 <h3 className="text-lg font-bold text-text-main dark:text-white mb-6">Live Nutrient Timeline (NPK)</h3>
                 {data.soil_trends.length > 0 ? (
                     <ResponsiveContainer width="100%" height="85%">
@@ -181,7 +181,7 @@ const AnalyticsPage = () => {
             </div>
 
             {/* Recent Analysis Logs */}
-            <div className="p-6 rounded-2xl bg-white dark:bg-surface-dark border border-[#f0f4f0] dark:border-[#2a3c2e] shadow-sm">
+            <div className="p-6 rounded bg-white dark:bg-surface-dark border border-[#f0f4f0] dark:border-[#2a3c2e] shadow-sm">
                 <h3 className="text-lg font-bold text-text-main dark:text-white mb-6">Recent Activity Log</h3>
                 <div className="overflow-x-auto">
                     {data.recent_activity.length > 0 ? (

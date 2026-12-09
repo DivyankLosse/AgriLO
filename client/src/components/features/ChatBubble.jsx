@@ -15,7 +15,7 @@ const ChatBubble = ({ message, role }) => {
 
                 {/* Message Bubble */}
                 <div
-                    className={`p-3 rounded-2xl text-sm md:text-base leading-relaxed shadow-sm
+                    className={`p-3 rounded text-sm md:text-base leading-relaxed shadow-sm
                     ${isUser
                             ? 'bg-blue-500 text-white rounded-tr-none'
                             : 'bg-white border border-gray-200 text-gray-800 rounded-tl-none'}`}

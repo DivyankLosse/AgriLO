@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../hooks/useLanguage';
 import { Link } from 'react-router-dom';
 import api from '../services/api';
 
@@ -46,8 +46,8 @@ const HistoryPage = () => {
             ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {scans.length > 0 ? scans.map((scan) => (
-                        <div key={scan.id} className="bg-white dark:bg-surface-dark rounded-2xl p-4 shadow-sm border border-[#f0f4f0] dark:border-[#2a3c2e] hover:border-primary/50 transition-all group overflow-hidden">
-                            <div className="relative aspect-[4/3] rounded-xl overflow-hidden mb-4 bg-gray-100">
+                        <div key={scan.id} className="bg-white dark:bg-surface-dark rounded p-4 shadow-sm border border-[#f0f4f0] dark:border-[#2a3c2e] hover:border-primary/50 transition-all group overflow-hidden">
+                            <div className="relative aspect-[4/3] rounded overflow-hidden mb-4 bg-gray-100">
                                 <div className="absolute top-2 right-2 z-10">
                                     <span className={`px-3 py-1 rounded-full text-xs font-bold backdrop-blur-md ${getStatusColor(scan.status)}`}>
                                         {scan.status}

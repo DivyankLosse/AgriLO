@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../hooks/useLanguage';
 
 const FertilizerPage = () => {
     const { language } = useLanguage();
@@ -34,7 +34,7 @@ const FertilizerPage = () => {
                 <div className="inline-flex p-4 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 mb-2">
                     <span className="material-symbols-outlined text-5xl">compost</span>
                 </div>
-                <h1 className="text-4xl font-black text-text-main dark:text-white leading-tight tracking-tight">
+                <h1 className="text-4xl font-semibold text-text-main dark:text-white leading-tight tracking-tight">
                     Find the Best Fertilizers
                 </h1>
                 <p className="text-lg text-text-light dark:text-text-secondary-dark max-w-lg mx-auto">
@@ -52,7 +52,7 @@ const FertilizerPage = () => {
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder="Search for 'Urea 50kg price' or 'Rose fertilizer'..."
-                        className="w-full h-16 pl-14 pr-4 rounded-full bg-white dark:bg-surface-dark border-2 border-[#f0f4f0] dark:border-[#2a3c2e] focus:border-primary focus:ring-4 focus:ring-primary/10 shadow-lg shadow-gray-100 dark:shadow-none outline-none text-lg font-medium transition-all"
+                        className="w-full h-16 pl-14 pr-4 rounded-full bg-white dark:bg-surface-dark border-2 border-[#f0f4f0] dark:border-[#2a3c2e] focus:border-primary focus:ring-4 focus:ring-primary/10  shadow-gray-100 dark:shadow-none outline-none text-lg font-medium transition-all"
                     />
                     <button
                         type="submit"
@@ -79,7 +79,7 @@ const FertilizerPage = () => {
                 </div>
             </div>
 
-            <div className="mt-8 p-6 rounded-2xl bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800/30 text-center max-w-2xl mx-auto relative overflow-hidden">
+            <div className="mt-8 p-6 rounded bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800/30 text-center max-w-2xl mx-auto relative overflow-hidden">
                 <span className="material-symbols-outlined absolute top-[-20%] right-[-10%] text-9xl text-blue-200 dark:text-blue-800/20 pointer-events-none">google</span>
                 <h3 className="text-lg font-bold text-blue-800 dark:text-blue-300 mb-2">Powered by Google Search</h3>
                 <p className="text-blue-600 dark:text-blue-400 text-sm">

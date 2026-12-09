@@ -1,3 +1,4 @@
+import logging
 import os
 import tf_compat
 
@@ -25,6 +26,8 @@ from routers import (
 from services.firebase_service import firebase_service
 from services.mqtt import mqtt_service
 from utils.limiter import limiter
+
+logger = logging.getLogger("agrilo")
 
 # ------------------ Create App ------------------
 
@@ -56,15 +59,19 @@ async def preflight_handler():
 app.state.limiter = limiter
 
 
+def _cors_headers(request: Request) -> dict:
+    origin = request.headers.get("origin", "")
+    if origin in settings.CORS_ORIGINS:
+        return {"Access-Control-Allow-Origin": origin, "Access-Control-Allow-Credentials": "true"}
+    return {}
+
+
 @app.exception_handler(RateLimitExceeded)
 async def rate_limit_handler(request: Request, exc):
     return JSONResponse(
         status_code=429,
-        content={"detail": "Too many requests"},
-        headers={
-            "Access-Control-Allow-Origin": request.headers.get("origin", "*"),
-            "Access-Control-Allow-Credentials": "true",
-        },
+        content={"detail": "Too many requests. Wait a minute and try again."},
+        headers=_cors_headers(request),
     )
 
 
@@ -72,13 +79,11 @@ async def rate_limit_handler(request: Request, exc):
 
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc):
+    logger.exception("Unhandled error on %s %s", request.method, request.url.path)
     return JSONResponse(
         status_code=500,
-        content={"detail": str(exc)},
-        headers={
-            "Access-Control-Allow-Origin": request.headers.get("origin", "*"),
-            "Access-Control-Allow-Credentials": "true",
-        },
+        content={"detail": "Something went wrong on our side. Please try again."},
+        headers=_cors_headers(request),
     )
 
 

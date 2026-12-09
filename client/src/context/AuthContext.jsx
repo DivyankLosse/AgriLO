@@ -1,7 +1,6 @@
-import React, { createContext, useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import api from '../services/api';
-
-export const AuthContext = createContext();
+import { AuthContext } from './authObject';
 
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
@@ -14,7 +13,7 @@ export const AuthProvider = ({ children }) => {
                 try {
                     const response = await api.get('/auth/me');
                     setUser(response.data);
-                } catch (error) {
+                } catch {
                     localStorage.removeItem('access_token');
                     setUser(null);
                 }

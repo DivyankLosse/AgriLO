@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
-import { useLanguage } from '../../context/LanguageContext';
+import { useLanguage } from '../../hooks/useLanguage';
 import { useAuth } from '../../hooks/useAuth';
 
 const Sidebar = ({ isOpen, onClose }) => {
     const location = useLocation();
-    const { t } = useLanguage(); // Use translation
-    const { user } = useAuth(); // Import useAuth to access user data if needed for role-based menu
-
+        
     const menuItems = [
         { name: 'Home', path: '/dashboard', icon: 'home' },
         { name: 'Analysis', path: '/detect', icon: 'potted_plant' },
@@ -38,7 +36,7 @@ const Sidebar = ({ isOpen, onClose }) => {
                                 key={item.path}
                                 to={item.path}
                                 onClick={() => window.innerWidth < 768 && onClose()}
-                                className={`flex items-center gap-3 px-3 py-3 rounded-xl transition-colors group ${isActive
+                                className={`flex items-center gap-3 px-3 py-3 rounded transition-colors group ${isActive
                                     ? 'bg-[#f0f4f0] dark:bg-white/10'
                                     : 'hover:bg-[#f0f4f0] dark:hover:bg-white/5'
                                     }`}
@@ -55,7 +53,7 @@ const Sidebar = ({ isOpen, onClose }) => {
                 </nav>
             </div>
             <div className="mt-auto p-6">
-                <div className="bg-gradient-to-br from-primary/20 to-primary/5 rounded-xl p-4 border border-primary/20">
+                <div className="bg-gradient-to-br from-primary/20 to-primary/5 rounded p-4 border border-primary/20">
                     <div className="flex items-center gap-2 mb-2">
                         <span className="material-symbols-outlined text-primary text-xl">science</span>
                         <p className="text-xs font-bold text-primary">EXPERT ANALYSIS</p>
@@ -108,7 +106,7 @@ const Header = ({ toggleSidebar, title }) => {
                     {/* Language Switcher */}
                     <button
                         onClick={() => setLangOpen(!langOpen)}
-                        className="flex items-center justify-center rounded-xl h-9 px-3 bg-white dark:bg-white/5 border border-[#f0f4f0] dark:border-white/10 text-[#111812] dark:text-white text-sm font-medium hover:bg-gray-50 dark:hover:bg-white/10 transition-colors"
+                        className="flex items-center justify-center rounded h-9 px-3 bg-white dark:bg-white/5 border border-[#f0f4f0] dark:border-white/10 text-[#111812] dark:text-white text-sm font-medium hover:bg-gray-50 dark:hover:bg-white/10 transition-colors"
                     >
                         <span className="material-symbols-outlined mr-2 text-base">language</span>
                         <span>{currentLangName}</span>
@@ -117,7 +115,7 @@ const Header = ({ toggleSidebar, title }) => {
                     {langOpen && (
                         <>
                             <div className="fixed inset-0 z-10" onClick={() => setLangOpen(false)}></div>
-                            <div className="absolute top-12 right-0 w-32 bg-white dark:bg-[#1a2e1d] rounded-xl shadow-lg border border-[#f0f4f0] dark:border-[#2a402d] overflow-hidden z-20">
+                            <div className="absolute top-12 right-0 w-32 bg-white dark:bg-[#1a2e1d] rounded  border border-[#f0f4f0] dark:border-[#2a402d] overflow-hidden z-20">
                                 {languages.map(lang => (
                                     <button
                                         key={lang.code}
@@ -144,7 +142,7 @@ const Header = ({ toggleSidebar, title }) => {
                         {profileOpen && (
                             <>
                                 <div className="fixed inset-0 z-10" onClick={() => setProfileOpen(false)}></div>
-                                <div className="absolute top-12 right-0 w-48 bg-white dark:bg-[#1a2e1d] rounded-xl shadow-lg border border-[#f0f4f0] dark:border-[#2a402d] overflow-hidden z-20 py-1">
+                                <div className="absolute top-12 right-0 w-48 bg-white dark:bg-[#1a2e1d] rounded  border border-[#f0f4f0] dark:border-[#2a402d] overflow-hidden z-20 py-1">
                                     <div className="px-4 py-3 border-b border-[#f0f4f0] dark:border-[#2a402d]">
                                         <p className="text-sm font-bold text-[#111812] dark:text-white truncate">{user?.name || 'Farmer'}</p>
                                         <p className="text-xs text-[#618965] dark:text-[#8abf90] truncate">{user?.email || 'user@agri.lo'}</p>

@@ -10,6 +10,7 @@ python-multipart
 # Database
 sqlmodel==0.0.16
 aiosqlite
+greenlet==3.5.6
 
 # Authentication
 python-jose[cryptography]

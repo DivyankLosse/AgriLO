@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../hooks/useLanguage';
 
 const MarketPage = () => {
-    const { t, language } = useLanguage();
+    const { language } = useLanguage();
     const [query, setQuery] = useState('');
 
     const handleSearch = (e) => {
@@ -36,7 +36,7 @@ const MarketPage = () => {
                 <div className="inline-flex p-4 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-600 mb-2">
                     <span className="material-symbols-outlined text-5xl">storefront</span>
                 </div>
-                <h1 className="text-4xl font-black text-text-main dark:text-white leading-tight tracking-tight">
+                <h1 className="text-4xl font-semibold text-text-main dark:text-white leading-tight tracking-tight">
                     Check Market Prices
                 </h1>
                 <p className="text-lg text-text-light dark:text-text-secondary-dark max-w-lg mx-auto">
@@ -54,7 +54,7 @@ const MarketPage = () => {
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder="Search for 'Wheat price in Punjab'..."
-                        className="w-full h-16 pl-14 pr-4 rounded-full bg-white dark:bg-surface-dark border-2 border-[#f0f4f0] dark:border-[#2a3c2e] focus:border-primary focus:ring-4 focus:ring-primary/10 shadow-lg shadow-gray-100 dark:shadow-none outline-none text-lg font-medium transition-all"
+                        className="w-full h-16 pl-14 pr-4 rounded-full bg-white dark:bg-surface-dark border-2 border-[#f0f4f0] dark:border-[#2a3c2e] focus:border-primary focus:ring-4 focus:ring-primary/10  shadow-gray-100 dark:shadow-none outline-none text-lg font-medium transition-all"
                     />
                     <button
                         type="submit"
@@ -81,7 +81,7 @@ const MarketPage = () => {
                 </div>
             </div>
 
-            <div className="mt-8 p-6 rounded-2xl bg-orange-50 dark:bg-orange-900/20 border border-orange-100 dark:border-orange-800/30 text-center max-w-2xl mx-auto relative overflow-hidden">
+            <div className="mt-8 p-6 rounded bg-orange-50 dark:bg-orange-900/20 border border-orange-100 dark:border-orange-800/30 text-center max-w-2xl mx-auto relative overflow-hidden">
                 <span className="material-symbols-outlined absolute top-[-20%] right-[-10%] text-9xl text-orange-200 dark:text-orange-800/20 pointer-events-none">trending_up</span>
                 <h3 className="text-lg font-bold text-orange-800 dark:text-orange-300 mb-2">Live Market Trends</h3>
                 <p className="text-orange-600 dark:text-orange-400 text-sm">

@@ -1,0 +1,19 @@
+Media used on the landing page. Source and licence for each file.
+
+field-crop-rowell-farm.jpg
+  Photo: "Bacton Green, Rowell Farm, Crop" by Michael Garlick, via geograph.org.uk and Wikimedia Commons.
+  Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+  Source: https://commons.wikimedia.org/wiki/File:Bacton_Green,_Rowell_Farm,_Crop_-_geograph.org.uk_-_6665426.jpg
+  Changes: resized to 2400 px wide.
+
+harvest-combine-1.mp4 and harvest-combine-1-poster.jpg
+  Video: "Harvest (20180715-FPAC-KLS-0006)" by USDAgov, via Wikimedia Commons.
+  Licence: public domain (US government work).
+  Source: https://commons.wikimedia.org/wiki/File:Harvest_(20180715-FPAC-KLS-0006).webm
+  Changes: first 20 seconds, re-encoded to H.264 MP4 at 1280 px wide, no audio.
+
+harvest-combine-2.mp4 and harvest-combine-2-poster.jpg
+  Video: "Harvest (20180715-FPAC-KLS-0003)" by USDAgov, via Wikimedia Commons.
+  Licence: public domain (US government work).
+  Source: https://commons.wikimedia.org/wiki/File:Harvest_(20180715-FPAC-KLS-0003).webm
+  Changes: first 20 seconds, re-encoded to H.264 MP4 at 1280 px wide, no audio.

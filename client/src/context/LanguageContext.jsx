@@ -1,6 +1,5 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-
-const LanguageContext = createContext();
+import React, { useState } from 'react';
+import { LanguageContext } from './languageObject';
 
 import en from '../i18n/en.json';
 import hi from '../i18n/hi.json';
@@ -9,13 +8,7 @@ import mr from '../i18n/mr.json';
 const translations = { en, hi, mr };
 
 export const LanguageProvider = ({ children }) => {
-  const [language, setLanguage] = useState('en');
-
-  // Load saved language
-  useEffect(() => {
-    const savedLang = localStorage.getItem('appLang');
-    if (savedLang) setLanguage(savedLang);
-  }, []);
+  const [language, setLanguage] = useState(() => localStorage.getItem('appLang') || 'en');
 
   const changeLanguage = (lang) => {
     setLanguage(lang);
@@ -33,5 +26,3 @@ export const LanguageProvider = ({ children }) => {
     </LanguageContext.Provider>
   );
 };
-
-export const useLanguage = () => useContext(LanguageContext);

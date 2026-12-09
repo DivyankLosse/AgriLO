@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { useLanguage } from '../context/LanguageContext';
 import { useNavigate, Navigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { auth, RecaptchaVerifier } from '../utils/firebase';
 import { signInWithPhoneNumber } from "firebase/auth";
 
 const AuthPage = () => {
-    const { t } = useLanguage();
     const { login, register, user, loginWithFirebase } = useAuth();
     const [isLogin, setIsLogin] = useState(true);
     const [isPhoneLogin, setIsPhoneLogin] = useState(false);
@@ -47,7 +45,7 @@ const AuthPage = () => {
         if (!window.recaptchaVerifier) {
             window.recaptchaVerifier = new RecaptchaVerifier(auth, containerId, {
                 'size': 'invisible',
-                'callback': (response) => {
+                'callback': () => {
                     console.log("Recaptcha resolved");
                 }
             });
@@ -166,12 +164,12 @@ const AuthPage = () => {
                         </div>
 
                         {error && (
-                            <div className="bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 p-3 rounded-xl text-center text-sm font-medium border border-red-200 dark:border-red-800">
+                            <div className="bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 p-3 rounded text-center text-sm font-medium border border-red-200 dark:border-red-800">
                                 {error}
                             </div>
                         )}
 
-                        <div className="flex flex-col gap-6 w-full bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-sm border border-transparent dark:border-[#2a3c2e]">
+                        <div className="flex flex-col gap-6 w-full bg-surface-light dark:bg-surface-dark p-6 rounded shadow-sm border border-transparent dark:border-[#2a3c2e]">
                             {isPhoneLogin ? (
                                 !showOTP ? (
                                     <form onSubmit={onSignInSubmit} className="flex flex-col gap-6">
@@ -182,7 +180,7 @@ const AuthPage = () => {
                                                     name="phone"
                                                     value={formData.phone}
                                                     onChange={handleChange}
-                                                    className="form-input flex w-full rounded-xl text-text-main dark:text-white border border-[#dbe6dc] dark:border-[#4a5c4e] bg-white dark:bg-[#1a2c1e] h-14 pl-4 pr-10 placeholder:text-[#618965] dark:placeholder:text-gray-500 text-base focus:outline-0 focus:ring-2 focus:ring-primary transition-all"
+                                                    className="form-input flex w-full rounded text-text-main dark:text-white border border-[#dbe6dc] dark:border-[#4a5c4e] bg-white dark:bg-[#1a2c1e] h-14 pl-4 pr-10 placeholder:text-[#618965] dark:placeholder:text-gray-500 text-base focus:outline-0 focus:ring-2 focus:ring-primary transition-all"
                                                     placeholder="+91 9876543210"
                                                     type="tel"
                                                     required
@@ -196,7 +194,7 @@ const AuthPage = () => {
                                         <button
                                             type="submit"
                                             disabled={loading}
-                                            className="flex w-full items-center justify-center rounded-xl h-14 bg-primary hover:bg-primary-dark text-white text-lg font-bold transition-colors shadow-lg shadow-primary/20 disabled:opacity-70"
+                                            className="flex w-full items-center justify-center rounded h-14 bg-primary hover:bg-primary-dark text-white text-lg font-bold transition-colors  disabled:opacity-70"
                                         >
                                             {loading ? 'Sending SMS...' : 'Send OTP'}
                                         </button>
@@ -210,7 +208,7 @@ const AuthPage = () => {
                                                     name="otp"
                                                     value={formData.otp}
                                                     onChange={handleChange}
-                                                    className="form-input flex w-full rounded-xl text-text-main dark:text-white border border-[#dbe6dc] dark:border-[#4a5c4e] bg-white dark:bg-[#1a2c1e] h-14 pl-4 pr-10 placeholder:text-[#618965] dark:placeholder:text-gray-500 text-base text-center tracking-[0.5em] font-bold focus:outline-0 focus:ring-2 focus:ring-primary transition-all"
+                                                    className="form-input flex w-full rounded text-text-main dark:text-white border border-[#dbe6dc] dark:border-[#4a5c4e] bg-white dark:bg-[#1a2c1e] h-14 pl-4 pr-10 placeholder:text-[#618965] dark:placeholder:text-gray-500 text-base text-center tracking-[0.5em] font-bold focus:outline-0 focus:ring-2 focus:ring-primary transition-all"
                                                     placeholder="000000"
                                                     type="text"
                                                     maxLength="6"
@@ -221,7 +219,7 @@ const AuthPage = () => {
                                         <button
                                             type="submit"
                                             disabled={loading}
-                                            className="flex w-full items-center justify-center rounded-xl h-14 bg-primary hover:bg-primary-dark text-white text-lg font-bold transition-colors shadow-lg shadow-primary/20 disabled:opacity-70"
+                                            className="flex w-full items-center justify-center rounded h-14 bg-primary hover:bg-primary-dark text-white text-lg font-bold transition-colors  disabled:opacity-70"
                                         >
                                             {loading ? 'Verifying...' : 'Verify & Login'}
                                         </button>
@@ -243,7 +241,7 @@ const AuthPage = () => {
                                                 name="name"
                                                 value={formData.name}
                                                 onChange={handleChange}
-                                                className="form-input flex w-full rounded-xl text-text-main dark:text-white border border-[#dbe6dc] dark:border-[#4a5c4e] bg-white dark:bg-[#1a2c1e] h-14 pl-4 pr-10 placeholder:text-[#618965] dark:placeholder:text-gray-500 text-base focus:outline-0 focus:ring-2 focus:ring-primary transition-all"
+                                                className="form-input flex w-full rounded text-text-main dark:text-white border border-[#dbe6dc] dark:border-[#4a5c4e] bg-white dark:bg-[#1a2c1e] h-14 pl-4 pr-10 placeholder:text-[#618965] dark:placeholder:text-gray-500 text-base focus:outline-0 focus:ring-2 focus:ring-primary transition-all"
                                                 placeholder="Ram Patil"
                                                 type="text"
                                                 required={!isLogin}
@@ -258,7 +256,7 @@ const AuthPage = () => {
                                                 name="phone"
                                                 value={formData.phone}
                                                 onChange={handleChange}
-                                                className="form-input flex w-full rounded-xl text-text-main dark:text-white border border-[#dbe6dc] dark:border-[#4a5c4e] bg-white dark:bg-[#1a2c1e] h-14 pl-4 pr-10 placeholder:text-[#618965] dark:placeholder:text-gray-500 text-base focus:outline-0 focus:ring-2 focus:ring-primary transition-all"
+                                                className="form-input flex w-full rounded text-text-main dark:text-white border border-[#dbe6dc] dark:border-[#4a5c4e] bg-white dark:bg-[#1a2c1e] h-14 pl-4 pr-10 placeholder:text-[#618965] dark:placeholder:text-gray-500 text-base focus:outline-0 focus:ring-2 focus:ring-primary transition-all"
                                                 placeholder="+91 9876543210"
                                                 type="text"
                                                 required={!isLogin}
@@ -272,7 +270,7 @@ const AuthPage = () => {
                                             name="email"
                                             value={formData.email}
                                             onChange={handleChange}
-                                            className="form-input flex w-full rounded-xl text-text-main dark:text-white border border-[#dbe6dc] dark:border-[#4a5c4e] bg-white dark:bg-[#1a2c1e] h-14 pl-4 pr-10 placeholder:text-[#618965] dark:placeholder:text-gray-500 text-base focus:outline-0 focus:ring-2 focus:ring-primary transition-all"
+                                            className="form-input flex w-full rounded text-text-main dark:text-white border border-[#dbe6dc] dark:border-[#4a5c4e] bg-white dark:bg-[#1a2c1e] h-14 pl-4 pr-10 placeholder:text-[#618965] dark:placeholder:text-gray-500 text-base focus:outline-0 focus:ring-2 focus:ring-primary transition-all"
                                             placeholder="farmer@example.com or +91 9876543210"
                                             type="text"
                                             required
@@ -285,7 +283,7 @@ const AuthPage = () => {
                                             name="password"
                                             value={formData.password}
                                             onChange={handleChange}
-                                            className="form-input flex w-full rounded-xl text-text-main dark:text-white border border-[#dbe6dc] dark:border-[#4a5c4e] bg-white dark:bg-[#1a2c1e] h-14 pl-4 pr-10 placeholder:text-[#618965] dark:placeholder:text-gray-500 text-base focus:outline-0 focus:ring-2 focus:ring-primary transition-all"
+                                            className="form-input flex w-full rounded text-text-main dark:text-white border border-[#dbe6dc] dark:border-[#4a5c4e] bg-white dark:bg-[#1a2c1e] h-14 pl-4 pr-10 placeholder:text-[#618965] dark:placeholder:text-gray-500 text-base focus:outline-0 focus:ring-2 focus:ring-primary transition-all"
                                             placeholder="••••••••"
                                             type="password"
                                             required
@@ -295,7 +293,7 @@ const AuthPage = () => {
                                     <button
                                         type="submit"
                                         disabled={loading}
-                                        className="flex w-full items-center justify-center rounded-xl h-14 bg-primary hover:bg-primary-dark text-white text-lg font-bold transition-colors shadow-lg shadow-primary/20 disabled:opacity-70"
+                                        className="flex w-full items-center justify-center rounded h-14 bg-primary hover:bg-primary-dark text-white text-lg font-bold transition-colors  disabled:opacity-70"
                                     >
                                         {loading ? 'Processing...' : (isLogin ? 'Login' : 'Sign Up')}
                                     </button>
@@ -313,7 +311,7 @@ const AuthPage = () => {
                                     <button
                                         type="button"
                                         onClick={() => { setIsPhoneLogin(!isPhoneLogin); setError(''); }}
-                                        className="flex w-full items-center justify-center gap-2 rounded-xl h-14 border-2 border-[#dbe6dc] dark:border-[#4a5c4e] bg-transparent hover:bg-[#f0f4f0] dark:hover:bg-[#2a3c2e] text-text-main dark:text-white text-base font-bold transition-colors"
+                                        className="flex w-full items-center justify-center gap-2 rounded h-14 border-2 border-[#dbe6dc] dark:border-[#4a5c4e] bg-transparent hover:bg-[#f0f4f0] dark:hover:bg-[#2a3c2e] text-text-main dark:text-white text-base font-bold transition-colors"
                                     >
                                         <span className="material-symbols-outlined text-[22px]">
                                             {isPhoneLogin ? 'email' : 'sms'}

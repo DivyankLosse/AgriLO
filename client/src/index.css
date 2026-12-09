@@ -43,3 +43,22 @@
     transform: none;
   }
 }
+
+.media-fade {
+  animation: media-fade 1.2s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media-fade {
+    animation: none;
+  }
+}
+
+@keyframes media-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
